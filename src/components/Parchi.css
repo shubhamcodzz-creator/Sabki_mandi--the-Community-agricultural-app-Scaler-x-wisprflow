@@ -1,0 +1,55 @@
+.parchi {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+  /* Ruled lines */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--paper-edge) 27px,
+    var(--paper-edge) 28px
+  );
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.parchi.perforated-left {
+  padding-left: var(--sp-5);
+}
+
+.parchi.tape-strip {
+  padding-top: var(--sp-4);
+}
+
+.parchi.parchi-hero {
+  background-color: var(--green-100);
+}
+
+.parchi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px dashed var(--green-900);
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.parchi-serial {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.4px;
+}
+
+.parchi-tag {
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--jute-100);
+  border: 1.5px solid var(--green-900);
+  padding: 1px 8px;
+  border-radius: 2px;
+  color: var(--green-900);
+}

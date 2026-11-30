@@ -1,0 +1,68 @@
+/* =====================================================
+   SABKI MANDI — Design Tokens
+   "Mandi ki Parchi" visual language
+   WCAG AA+ on all text/background combos
+   ===================================================== */
+
+/* Self-hosted fonts — woff2 files in /public/fonts/
+   Loaded via @font-face in base.css                   */
+
+:root {
+  /* ── Colour palette ───────────────────────────────── */
+  --green-900:   #12301C;   /* deep crop green: headers, stamps */
+  --green-700:   #1E5B2E;   /* primary buttons, active tab      */
+  --green-100:   #E3EBD3;   /* soft background fill             */
+  --mustard-500: #E0A100;   /* accent fill — NEVER text on paper*/
+  --mustard-300: #F2CD5C;   /* lighter accent                   */
+  --paper:       #FAF6EA;   /* card/page background             */
+  --paper-edge:  #E9E0C6;   /* ruled lines, dividers            */
+  --ink:         #1B1B16;   /* primary body text (12:1 on paper)*/
+  --ink-soft:    #4A4637;   /* secondary text                   */
+  --chilli:      #B3261E;   /* loss / alert / stop              */
+  --chilli-100:  #FDECEA;   /* chilli background tint           */
+  --jute:        #B89A6A;   /* tags, tape, sack texture         */
+  --jute-100:    #F5EDD8;   /* jute tint for backgrounds        */
+  --stamp-blue:  #243B7A;   /* verified stamp ink               */
+  --stamp-blue-t:rgba(36,59,122,0.08); /* stamp bg tint         */
+  --white:       #FFFFFF;
+
+  /* ── Spacing scale (4-based) ─────────────────────── */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-body:    'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-display: 'Yatra One', 'Mukta', serif;
+  --font-mono:    'Noto Sans Mono', 'Courier New', monospace;
+
+  --text-xs:   14px;   /* min label */
+  --text-sm:   16px;   /* small body */
+  --text-base: 18px;   /* body */
+  --text-lg:   22px;   /* subheadings */
+  --text-xl:   28px;   /* price figures */
+  --text-2xl:  36px;   /* hero prices */
+  --text-3xl:  48px;   /* large stamps */
+
+  /* ── Shape — HARD rules (anti-AI look) ──────────── */
+  --radius:   4px;     /* max card radius */
+  --border-w: 2px;     /* standard border */
+  --border:   2px solid var(--green-900);
+  --border-light: 1px solid var(--paper-edge);
+  --shadow:   4px 4px 0 var(--green-900);    /* hard offset only */
+  --shadow-sm:2px 2px 0 var(--green-900);
+  --shadow-mustard: 4px 4px 0 var(--mustard-500);
+
+  /* ── Interaction ─────────────────────────────────── */
+  --transition: 150ms linear;
+  --transition-fast: 120ms ease-out;
+
+  /* ── Safe areas ──────────────────────────────────── */
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+}

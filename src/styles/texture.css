@@ -1,0 +1,119 @@
+/* =====================================================
+   SABKI MANDI — Texture & Paper Effects (CSS only)
+   ===================================================== */
+
+/* Perforated edge — applied to .parchi-perforated side */
+.perforated-left {
+  border-left: none;
+  position: relative;
+}
+.perforated-left::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0; bottom: 0;
+  width: 12px;
+  background-image: radial-gradient(
+    circle at 0px 50%,
+    transparent 5px,
+    var(--paper-edge) 5px,
+    var(--paper-edge) 6px,
+    transparent 6px
+  );
+  background-size: 12px 18px;
+  background-repeat: repeat-y;
+}
+
+/* Tape strip — yellow masking tape for pinned cards (uses ::after so it never collides with ::before perforation) */
+.tape-strip {
+  position: relative;
+  overflow: visible;
+  margin-top: 8px;
+}
+.tape-strip::after {
+  content: 'नया · NEW';
+  position: absolute;
+  top: -11px;
+  left: 18px;
+  bottom: auto;
+  right: auto;
+  background: var(--mustard-300);
+  color: var(--green-900);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 10px;
+  transform: rotate(-2deg);
+  border: 1.5px solid var(--green-900);
+  box-shadow: 2px 2px 0 var(--green-900);
+  letter-spacing: 0.5px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Rubber stamp — verified deal */
+.stamp-verified {
+  position: absolute;
+  top: 12px; right: 12px;
+  transform: rotate(-6deg);
+  border: 3px double var(--stamp-blue);
+  color: var(--stamp-blue);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.88;
+  pointer-events: none;
+  line-height: 1.3;
+  text-align: center;
+  background: var(--stamp-blue-t);
+}
+.stamp-verified::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--stamp-blue);
+  opacity: 0.4;
+}
+
+/* Truck-art border — geometric strip in mustard + green */
+.truck-border {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpolygon points='0,5 5,0 10,5 5,10' fill='%23E0A100'/%3E%3Cpolygon points='10,5 15,0 20,5 15,10' fill='%231E5B2E'/%3E%3Cpolygon points='20,5 25,0 30,5 25,10' fill='%23E0A100'/%3E%3Cpolygon points='30,5 35,0 40,5 35,10' fill='%231E5B2E'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 10px;
+  flex-shrink: 0;
+}
+
+/* Torn paper top edge on modals */
+.torn-top {
+  clip-path: polygon(
+    0% 8px, 2% 4px, 4% 8px, 6% 3px, 8% 7px, 10% 2px,
+    12% 6px, 14% 1px, 16% 5px, 18% 2px, 20% 7px, 22% 3px,
+    24% 8px, 26% 2px, 28% 6px, 30% 1px, 32% 5px, 34% 3px,
+    36% 7px, 38% 2px, 40% 6px, 42% 1px, 44% 5px, 46% 3px,
+    48% 8px, 50% 2px, 52% 6px, 54% 1px, 56% 5px, 58% 3px,
+    60% 7px, 62% 2px, 64% 6px, 66% 1px, 68% 5px, 70% 3px,
+    72% 8px, 74% 2px, 76% 6px, 78% 1px, 80% 5px, 82% 3px,
+    84% 7px, 86% 2px, 88% 6px, 90% 1px, 92% 5px, 94% 3px,
+    96% 7px, 98% 2px, 100% 5px,
+    100% 100%, 0% 100%
+  );
+}
+
+/* Striped paper loading placeholder (no shimmer gradients) */
+.loading-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--paper),
+    var(--paper) 6px,
+    var(--paper-edge) 6px,
+    var(--paper-edge) 7px
+  );
+  border-radius: var(--radius);
+  animation: stripeSlide 0.8s linear infinite;
+}
+@keyframes stripeSlide {
+  from { background-position: 0 0; }
+  to   { background-position: 14px 14px; }
+}

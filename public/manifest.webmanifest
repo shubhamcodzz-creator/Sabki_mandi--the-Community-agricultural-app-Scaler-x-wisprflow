@@ -1,0 +1,18 @@
+{
+  "name": "सबकी मंडी · Sabki Mandi",
+  "short_name": "Sabki Mandi",
+  "description": "Hyperlocal agri-network for Indian farmers",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#12301C",
+  "background_color": "#FAF6EA",
+  "icons": [
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+.clusters-header {
+  background: var(--green-900);
+  color: var(--paper);
+  padding: calc(var(--safe-top) + 14px) var(--sp-4) var(--sp-3);
+  border-bottom: var(--border);
+}
+
+.clusters-body {
+  padding: var(--sp-3) var(--sp-4);
+  padding-bottom: calc(var(--safe-bottom) + 120px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.jute-initials-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--sp-2) 0;
+}
+
+.jute-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--jute-100);
+  border: 1.5px solid var(--green-900);
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.jute-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--jute);
+  color: var(--green-900);
+  border: 1.5px solid var(--green-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ledger-bar-wrap {
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.ledger-bar {
+  height: 18px;
+  border: var(--border);
+  border-radius: 2px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.ledger-bar-fill {
+  height: 100%;
+  background: var(--mustard-500);
+  transition: width 180ms ease-out;
+}
+
+.ledger-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 24%,
+    var(--green-900) 24%,
+    var(--green-900) 25%
+  );
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--sp-2) 0;
+  font-size: 14px;
+}
+
+.cost-table th,
+.cost-table td {
+  border: 1.5px solid var(--green-900);
+  padding: 8px;
+  text-align: center;
+}
+
+.cost-table th {
+  background: var(--green-100);
+  font-weight: 800;
+  color: var(--green-900);
+}
+
+.savings-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--mustard-300);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: var(--sp-3);
+}

@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a5c38" />
+  <meta name="description" content="Sabki Mandi – Hyperlocal Agri Network for Indian Farmers" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sabki Mandi | सबकी मंडी</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --green-900: #0d3d22;
+      --green-800: #1a5c38;
+      --green-700: #236b43;
+      --green-600: #2e7d50;
+      --green-500: #3a9460;
+      --green-100: #e8f5ed;
+      --green-50:  #f2faf5;
+      --amber-500: #d4860a;
+      --amber-400: #e8980f;
+      --amber-300: #f5b428;
+      --amber-100: #fef3d8;
+      --amber-50:  #fffbf0;
+      --red-500:   #c0392b;
+      --red-100:   #fdecea;
+      --blue-500:  #1565c0;
+      --blue-100:  #e3f0ff;
+      --off-white: #f8f6f1;
+      --card-bg:   #ffffff;
+      --text-900:  #1a1a1a;
+      --text-700:  #3d3d3d;
+      --text-500:  #666666;
+      --text-300:  #aaaaaa;
+      --border:    #e0ddd6;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--off-white);
+      color: var(--text-900);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    input, textarea { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== SCREEN SHELL ===== */
+    .app-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--off-white);
+      overflow: hidden;
+    }
+
+    /* ===== TOP NAV ===== */
+    .topnav {
+      background: var(--green-800);
+      padding: calc(var(--safe-top) + 12px) 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .topnav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--amber-400);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text { color: #fff; }
+    .logo-text strong { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; display: block; line-height: 1.1; }
+    .logo-text span { font-size: 10px; opacity: 0.75; letter-spacing: 0.5px; text-transform: uppercase; }
+    .topnav-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #fff;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { background: rgba(255,255,255,0.3); }
+    .notif-dot {
+      position: relative;
+    }
+    .notif-dot::after {
+      content: '';
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 8px; height: 8px;
+      background: var(--amber-400);
+      border-radius: 50%;
+      border: 2px solid var(--green-800);
+    }
+
+    /* ===== LOCATION BAR ===== */
+    .location-bar {
+      background: var(--green-900);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+    }
+    .location-bar .pin { font-size: 15px; }
+    .location-bar strong { color: #fff; }
+    .location-bar .change-btn {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--amber-300);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--amber-300);
+    }
+
+    /* ===== FILTER TABS ===== */
+    .filter-tabs {
+      background: var(--card-bg);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      color: var(--text-500);
+      background: var(--card-bg);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .tab-pill.active {
+      background: var(--green-800);
+      color: #fff;
+      border-color: var(--green-800);
+    }
+    .tab-pill:active { opacity: 0.75; }
+
+    /* ===== SCROLL CONTENT ===== */
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      padding-bottom: calc(var(--safe-bottom) + 90px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scroll-content::-webkit-scrollbar { display: none; }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-sub { font-size: 12px; color: var(--text-500); font-weight: 400; }
+    .see-all {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-700);
+      padding: 4px 10px;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 12px 14px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--green-50);
+    }
+    .card-body { padding: 12px 14px; }
+    .card-footer {
+      padding: 10px 14px;
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== MANDI RATE CARD ===== */
+    .mandi-card .card-header {
+      background: var(--green-50);
+    }
+    .mandi-badge {
+      background: var(--green-800);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .mandi-name { font-size: 15px; font-weight: 800; color: var(--green-900); flex: 1; }
+    .mandi-dist { font-size: 11px; color: var(--text-500); font-weight: 500; }
+    .mandi-live-dot {
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px;
+    }
+    .rate-cell { text-align: center; }
+    .rate-label { font-size: 10px; color: var(--text-500); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .rate-value { font-size: 20px; font-weight: 900; color: var(--text-900); line-height: 1; }
+    .rate-value.modal { color: var(--green-700); font-size: 24px; }
+    .rate-unit { font-size: 10px; color: var(--text-400); font-weight: 500; }
+    .rate-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* ===== CROP ROW IN MANDI CARD ===== */
+    .crop-list { display: flex; flex-direction: column; gap: 0; }
+    .crop-row {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+    .crop-row:last-child { border-bottom: none; }
+    .crop-row:active { background: var(--green-50); }
+    .crop-emoji { font-size: 22px; flex-shrink: 0; }
+    .crop-info { flex: 1; }
+    .crop-name { font-size: 14px; font-weight: 800; color: var(--text-900); }
+    .crop-name-hi { font-size: 11px; color: var(--text-500); font-weight: 500; }
+    .crop-prices { text-align: right; }
+    .crop-modal-price { font-size: 18px; font-weight: 900; color: var(--green-700); }
+    .crop-range { font-size: 10px; color: var(--text-400); }
+    .crop-change {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+    .crop-change.up { background: #dcfce7; color: #16a34a; }
+    .crop-change.down { background: #fee2e2; color: #dc2626; }
+    .crop-change.flat { background: #f3f4f6; color: #6b7280; }
+
+    /* ===== FARMER REPORT CARD ===== */
+    .farmer-report {
+      border-left: 4px solid var(--amber-400);
+    }
+    .farmer-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--amber-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .farmer-info { flex: 1; }
+    .farmer-name { font-size: 14px; font-weight: 800; color: var(--text-900); }
+    .farmer-meta { font-size: 11px; color: var(--text-500); }
+    .verified-badge {
+      background: var(--blue-100);
+      color: var(--blue-500);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .report-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+    .detail-cell {
+      background: var(--off-white);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .detail-label { font-size: 10px; color: var(--text-500); font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+    .detail-value { font-size: 15px; font-weight: 800; color: var(--text-900); }
+    .profit-banner {
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .profit-label { font-size: 11px; opacity: 0.85; }
+    .profit-amount { font-size: 20px; font-weight: 900; }
+
+    /* ===== TRANSPORT CARD ===== */
+    .transport-card { border-left: 4px solid var(--blue-500); }
+    .vehicle-icon-wrap {
+      width: 44px; height: 44px;
+      background: var(--blue-100);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .avail-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .avail-badge.avail { background: #dcfce7; color: #16a34a; }
+    .avail-badge.busy  { background: #fee2e2; color: #dc2626; }
+    .price-tag { font-size: 20px; font-weight: 900; color: var(--green-700); }
+    .price-unit { font-size: 11px; color: var(--text-500); }
+
+    /* ===== INPUT DEALER CARD ===== */
+    .dealer-card { border-left: 4px solid var(--amber-400); }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px 12px; }
+    .product-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-300);
+      color: var(--amber-500);
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s;
+      min-height: 48px;
+    }
+    .btn:active { opacity: 0.85; transform: scale(0.98); }
+    .btn-primary {
+      background: var(--green-800);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--off-white);
+      color: var(--green-800);
+      border: 1.5px solid var(--green-700);
+    }
+    .btn-amber {
+      background: var(--amber-400);
+      color: var(--green-900);
+    }
+    .btn-block { width: 100%; }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 0 calc(var(--safe-bottom) + 4px);
+      z-index: 90;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      transition: all 0.15s;
+    }
+    .nav-item:active { opacity: 0.7; }
+    .nav-icon { font-size: 22px; line-height: 1; }
+    .nav-label { font-size: 10px; font-weight: 600; color: var(--text-500); letter-spacing: 0.3px; }
+    .nav-item.active .nav-icon { filter: none; }
+    .nav-item.active .nav-label { color: var(--green-700); font-weight: 800; }
+    .nav-item.active .nav-icon-wrap {
+      background: var(--green-50);
+      border-radius: 12px;
+      padding: 4px 14px;
+    }
+    .nav-icon-wrap { padding: 4px 14px; }
+
+    /* ===== FLOATING MIC BUTTON ===== */
+    .mic-fab {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 68px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--green-500), var(--green-800));
+      color: #fff;
+      font-size: 28px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(26,92,56,0.5), 0 0 0 0 rgba(26,92,56,0.4);
+      transition: all 0.2s;
+      border: 3px solid #fff;
+    }
+    .mic-fab:active { transform: translateX(-50%) scale(0.92); }
+    .mic-fab.listening {
+      animation: micPulse 1.2s infinite;
+      background: linear-gradient(145deg, #c0392b, #962d22);
+      box-shadow: 0 4px 20px rgba(192,57,43,0.5), 0 0 0 0 rgba(192,57,43,0.4);
+    }
+    @keyframes micPulse {
+      0%   { box-shadow: 0 4px 20px rgba(192,57,43,0.5), 0 0 0 0 rgba(192,57,43,0.4); }
+      70%  { box-shadow: 0 4px 20px rgba(192,57,43,0.5), 0 0 0 20px rgba(192,57,43,0); }
+      100% { box-shadow: 0 4px 20px rgba(192,57,43,0.5), 0 0 0 0 rgba(192,57,43,0); }
+    }
+
+    /* ===== VOICE MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-sheet {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 16px 20px calc(var(--safe-bottom) + 24px);
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.34, 1.26, 0.64, 1);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .modal-overlay.visible .modal-sheet {
+      transform: translateY(0);
+    }
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+    .modal-title {
+      font-size: 18px; font-weight: 900;
+      color: var(--text-900);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .modal-sub {
+      font-size: 13px; color: var(--text-500);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .mic-wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 60px;
+      margin: 16px 0;
+    }
+    .wave-bar {
+      width: 5px;
+      border-radius: 3px;
+      background: var(--green-600);
+      animation: waveAnim 1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { height: 36px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { height: 52px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { height: 44px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { height: 60px; animation-delay: 0.3s; }
+    .wave-bar:nth-child(6) { height: 44px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(7) { height: 52px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(8) { height: 36px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(9) { height: 20px; animation-delay: 0.3s; }
+    @keyframes waveAnim {
+      0%, 100% { transform: scaleY(0.4); }
+      50%       { transform: scaleY(1); }
+    }
+    .wave-bar.idle { animation: none; height: 8px; background: var(--border); }
+    .transcript-box {
+      background: var(--off-white);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-height: 70px;
+      font-size: 15px;
+      color: var(--text-700);
+      line-height: 1.6;
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .transcript-box .placeholder { color: var(--text-300); font-style: italic; }
+    .transcript-box .cleaned { color: var(--green-800); font-weight: 600; }
+    .transcript-wispr-label {
+      position: absolute;
+      top: -10px; right: 10px;
+      background: var(--green-800);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .structured-card {
+      background: var(--green-50);
+      border: 1.5px solid var(--green-200, #a7d9b8);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .structured-card.show { display: block; }
+    .structured-card-title {
+      font-size: 12px; font-weight: 800; color: var(--green-800);
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .structured-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(26,92,56,0.1);
+      font-size: 14px;
+    }
+    .structured-row:last-child { border-bottom: none; }
+    .structured-key { color: var(--text-500); font-weight: 500; }
+    .structured-val { font-weight: 800; color: var(--text-900); }
+    .mic-modal-btn {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      background: linear-gradient(145deg, var(--green-500), var(--green-800));
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s;
+    }
+    .mic-modal-btn.recording {
+      background: linear-gradient(145deg, #c0392b, #962d22);
+      animation: micPulse 1.2s infinite;
+    }
+    .mic-modal-btn:active { transform: scale(0.9); }
+    .mic-hint { text-align: center; font-size: 12px; color: var(--text-500); margin-top: 10px; }
+
+    /* ===== CLUSTER SCREEN ===== */
+    .screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+    .screen.active { display: flex; }
+    .cluster-hero {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      padding: 20px 16px 16px;
+      color: #fff;
+    }
+    .cluster-hero-title { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    .cluster-hero-sub { font-size: 13px; opacity: 0.8; }
+    .cluster-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 900; }
+    .stat-lbl { font-size: 10px; opacity: 0.75; margin-top: 2px; }
+    .cluster-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .cluster-card-header {
+      background: linear-gradient(135deg, var(--green-50), var(--amber-50));
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cluster-emoji { font-size: 28px; }
+    .cluster-info { flex: 1; }
+    .cluster-title { font-size: 15px; font-weight: 900; color: var(--green-900); }
+    .cluster-meta { font-size: 12px; color: var(--text-500); }
+    .cluster-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--amber-100);
+      color: var(--amber-500);
+    }
+    .farmers-row {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .farmer-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 10px 5px 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .farmer-chip-avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--green-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+    }
+    .cost-compare {
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .cost-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .cost-box.individual { background: var(--red-100); }
+    .cost-box.pooled     { background: #dcfce7; }
+    .cost-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .cost-box.individual .cost-label { color: var(--red-500); }
+    .cost-box.pooled     .cost-label { color: #16a34a; }
+    .cost-amt { font-size: 18px; font-weight: 900; }
+    .cost-box.individual .cost-amt { color: var(--red-500); }
+    .cost-box.pooled     .cost-amt { color: #16a34a; }
+    .cost-sub { font-size: 10px; color: var(--text-500); }
+    .vs-badge {
+      background: var(--border);
+      color: var(--text-500);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .savings-bar {
+      margin: 0 14px 12px;
+      background: var(--green-50);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .savings-label { font-size: 12px; color: var(--green-800); font-weight: 700; }
+    .savings-amt { font-size: 18px; font-weight: 900; color: var(--green-700); }
+    .join-btn {
+      margin: 0 14px 14px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(26,92,56,0.3);
+      transition: all 0.2s;
+    }
+    .join-btn:active { transform: scale(0.97); opacity: 0.9; }
+    .join-btn.joined {
+      background: var(--off-white);
+      color: var(--green-800);
+      border: 2px solid var(--green-700);
+      box-shadow: none;
+    }
+    .member-counter {
+      background: var(--amber-400);
+      color: var(--green-900);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ===== DEAL RECEIPT SCREEN ===== */
+    .receipt-screen {}
+    .call-banner {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 20px 16px;
+      color: #fff;
+    }
+    .call-title { font-size: 20px; font-weight: 900; margin-bottom: 2px; }
+    .call-sub { font-size: 13px; opacity: 0.7; margin-bottom: 16px; }
+    .participants-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .participant-chip {
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .participant-role {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    .upload-zone {
+      margin: 16px;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .upload-zone:active { border-color: var(--green-600); background: var(--green-50); }
+    .upload-icon { font-size: 36px; margin-bottom: 8px; }
+    .upload-label { font-size: 14px; font-weight: 700; color: var(--text-700); }
+    .upload-sub { font-size: 12px; color: var(--text-400); margin-top: 4px; }
+    .deal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--green-200, #a7d9b8);
+      overflow: hidden;
+      margin: 0 16px;
+    }
+    .deal-card-header {
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      padding: 14px 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deal-card-title { font-size: 16px; font-weight: 900; }
+    .deal-card-sub { font-size: 11px; opacity: 0.8; }
+    .verified-seal {
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .deal-fields {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deal-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--off-white);
+      border-radius: 10px;
+    }
+    .deal-field-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .deal-field-info { flex: 1; }
+    .deal-field-label { font-size: 11px; color: var(--text-500); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .deal-field-value { font-size: 15px; font-weight: 800; color: var(--text-900); }
+    .deal-field-sub { font-size: 11px; color: var(--text-500); margin-top: 2px; }
+    .timeline-section {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .timeline-title {
+      font-size: 12px; font-weight: 800; color: var(--text-500);
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 36px;
+      top: 24px;
+      bottom: -8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-time {
+      background: var(--green-50);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green-800);
+      flex-shrink: 0;
+      white-space: nowrap;
+      height: fit-content;
+    }
+    .timeline-event { font-size: 13px; color: var(--text-700); line-height: 1.4; }
+    .timeline-event strong { color: var(--text-900); font-weight: 800; }
+    .signature-row {
+      display: flex;
+      gap: 10px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .signatory {
+      flex: 1;
+      background: var(--off-white);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .signatory-name { font-size: 13px; font-weight: 800; color: var(--text-900); }
+    .signatory-role { font-size: 10px; color: var(--text-500); }
+    .signatory-check { font-size: 20px; margin-bottom: 2px; }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      width: 90%;
+      max-width: 380px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--green-900);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+      margin-bottom: 8px;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+
+    /* ===== BADGE PILL ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-amber { background: var(--amber-100); color: var(--amber-500); }
+    .badge-blue  { background: var(--blue-100); color: var(--blue-500); }
+    .badge-red   { background: var(--red-100); color: var(--red-500); }
+
+    /* ===== PROFILE / HEADER SECTION ===== */
+    .welcome-strip {
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .welcome-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-200, #a7d9b8), var(--green-100));
+      border: 2px solid var(--green-200, #a7d9b8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .welcome-text strong { font-size: 15px; font-weight: 800; color: var(--text-900); display: block; }
+    .welcome-text span { font-size: 12px; color: var(--text-500); }
+    .weather-chip {
+      margin-left: auto;
+      background: var(--blue-100);
+      border-radius: 20px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-500);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ===== QUICK ACTION ROW ===== */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .quick-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-action-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      transition: transform 0.15s;
+    }
+    .quick-action-icon:active { transform: scale(0.9); }
+    .quick-action-label { font-size: 11px; font-weight: 600; color: var(--text-700); text-align: center; line-height: 1.3; }
+
+    /* ===== WISPR ATTRIBUTION ===== */
+    .wispr-attr {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-300);
+      justify-content: center;
+      padding: 4px;
+    }
+    .wispr-logo {
+      background: var(--green-800);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== ALERTS / INFO BOXES ===== */
+    .info-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .info-box-icon { font-size: 18px; flex-shrink: 0; }
+    .info-box-text { flex: 1; line-height: 1.5; }
+    .info-box.tip { background: var(--amber-50); border: 1px solid var(--amber-200, #f8d08b); color: var(--amber-500); }
+    .info-box.info { background: var(--blue-100); border: 1px solid #c3daf9; color: var(--blue-500); }
+
+    /* ===== PROFILE SCREEN ===== */
+    .profile-header {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      padding: 24px 20px 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .profile-avatar-lg {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--amber-400);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 10px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+    .profile-name { font-size: 20px; font-weight: 900; }
+    .profile-meta { font-size: 13px; opacity: 0.75; }
+    .profile-badges { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .profile-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+    }
+    .menu-item {
+      background: var(--card-bg);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-900);
+      transition: background 0.1s;
+    }
+    .menu-item:active { background: var(--off-white); }
+    .menu-icon { font-size: 20px; width: 32px; }
+    .menu-arrow { margin-left: auto; color: var(--text-300); }
+
+    /* ===== WISPR CALL NOTE SECTION ===== */
+    .paste-area {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-700);
+      background: var(--card-bg);
+      resize: none;
+      min-height: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+    }
+    .paste-area:focus { border-color: var(--green-600); }
+
+    /* scrollbar for desktop */
+    @media (min-width: 430px) {
+      .scroll-content::-webkit-scrollbar { display: block; width: 4px; }
+      .scroll-content::-webkit-scrollbar-track { background: transparent; }
+      .scroll-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    }
+
+    /* ===== SHIMMER LOADING ===== */
+    .shimmer {
+      background: linear-gradient(90deg, var(--border) 25%, #f0ede7 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ===== HELPERS ===== */
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .gap-8 { gap: 8px; }
+    .gap-10 { gap: 10px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 11px; }
+    .font-bold { font-weight: 800; }
+    .text-green { color: var(--green-700); }
+    .text-muted { color: var(--text-500); }
+    .w-full { width: 100%; }
+
+    /* ===== DEAL ACTIVE INDICATOR ===== */
+    .deal-active {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--green-50), var(--amber-50));
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-800);
+    }
+    .deal-active-dot {
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+
+  <!-- ======= TOP NAV ======= -->
+  <div class="topnav" id="topnav">
+    <div class="topnav-logo">
+      <div class="logo-icon">🌾</div>
+      <div class="logo-text">
+        <strong>Sabki Mandi</strong>
+        <span>सबकी मंडी</span>
+      </div>
+    </div>
+    <div class="topnav-actions">
+      <button class="icon-btn notif-dot" onclick="showToast('🔔 3 नई सूचनाएं','नई सूचनाएं')">🔔</button>
+      <button class="icon-btn" onclick="showScreen('profile')">👤</button>
+    </div>
+  </div>
+
+  <!-- ===== LOCATION BAR ===== -->
+  <div class="location-bar" id="locBar">
+    <span class="pin">📍</span>
+    <span>Jind, Haryana &nbsp;·&nbsp; <strong>Rabi Season 2024</strong></span>
+    <button class="change-btn" onclick="showToast('📍','स्थान बदलें')">बदलें</button>
+  </div>
+
+  <!-- ======= SCREENS ======= -->
+
+  <!-- ========== SCREEN 1: HOME FEED ========== -->
+  <div class="screen active" id="screen-home" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+
+    <!-- Welcome Strip -->
+    <div class="welcome-strip">
+      <div class="welcome-avatar">👨‍🌾</div>
+      <div class="welcome-text">
+        <strong>नमस्ते, Ramesh Ji 🙏</strong>
+        <span>आज की ताज़ी मंडी दरें — 30 Nov 2024</span>
+      </div>
+      <div class="weather-chip">☀️ 18°C</div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <div class="quick-action">
+        <div class="quick-action-icon" style="background:#e8f5ed;" onclick="openVoiceModal('post')">🎙️</div>
+        <div class="quick-action-label">बोलकर<br>Post करें</div>
+      </div>
+      <div class="quick-action">
+        <div class="quick-action-icon" style="background:#e3f0ff;" onclick="showScreen('cluster')">🤝</div>
+        <div class="quick-action-label">Cluster<br>देखें</div>
+      </div>
+      <div class="quick-action">
+        <div class="quick-action-icon" style="background:#fef3d8;" onclick="showScreen('deal')">📋</div>
+        <div class="quick-action-label">Deal<br>Receipt</div>
+      </div>
+      <div class="quick-action">
+        <div class="quick-action-icon" style="background:#fdecea;" onclick="showToast('🚛','Transport खोजें')">🚛</div>
+        <div class="quick-action-label">Transport<br>बुक करें</div>
+      </div>
+    </div>
+
+    <!-- Active Deal Banner -->
+    <div class="deal-active" onclick="showScreen('deal')">
+      <div class="deal-active-dot"></div>
+      आपका Wheat Cluster Deal हो रहा है — देखें
+      <span style="margin-left:auto;color:var(--green-600)">→</span>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-pill active" onclick="filterTab(this,'all')">सभी</button>
+      <button class="tab-pill" onclick="filterTab(this,'mandi')">📊 Mandi Rates</button>
+      <button class="tab-pill" onclick="filterTab(this,'transport')">🚛 Transport</button>
+      <button class="tab-pill" onclick="filterTab(this,'seeds')">🌱 Seeds</button>
+      <button class="tab-pill" onclick="filterTab(this,'fertilizer')">🧪 Fertilizer</button>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="scroll-content" id="homeFeed">
+
+      <!-- MANDI RATES SECTION -->
+      <div class="section-header">
+        <div class="section-title">📊 Live Mandi Rates <span class="section-sub">Agmarknet स्रोत</span></div>
+        <button class="see-all">सब देखें</button>
+      </div>
+
+      <!-- JIND MANDI -->
+      <div class="card mandi-card" data-category="mandi">
+        <div class="card-header">
+          <div class="mandi-live-dot"></div>
+          <div class="mandi-name">Jind Mandi</div>
+          <div class="mandi-dist">8 km दूर</div>
+          <div class="mandi-badge">LIVE</div>
+        </div>
+        <div class="crop-list">
+          <div class="crop-row" onclick="showCropDetail('गेहूं','Wheat')">
+            <div class="crop-emoji">🌾</div>
+            <div class="crop-info">
+              <div class="crop-name">Wheat <span style="color:var(--text-400);font-size:11px">गेहूं</span></div>
+              <div class="crop-name-hi">Min ₹2,150 · Max ₹2,350</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹2,275</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change up">↑ 2.3%</div>
+          </div>
+          <div class="crop-row" onclick="showCropDetail('टमाटर','Tomato')">
+            <div class="crop-emoji">🍅</div>
+            <div class="crop-info">
+              <div class="crop-name">Tomato <span style="color:var(--text-400);font-size:11px">टमाटर</span></div>
+              <div class="crop-name-hi">Min ₹800 · Max ₹1,400</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹1,100</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change down">↓ 5.1%</div>
+          </div>
+          <div class="crop-row" onclick="showCropDetail('प्याज','Onion')">
+            <div class="crop-emoji">🧅</div>
+            <div class="crop-info">
+              <div class="crop-name">Onion <span style="color:var(--text-400);font-size:11px">प्याज</span></div>
+              <div class="crop-name-hi">Min ₹1,200 · Max ₹1,800</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹1,550</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change flat">→ 0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARNAL MANDI -->
+      <div class="card mandi-card" data-category="mandi">
+        <div class="card-header">
+          <div class="mandi-live-dot" style="background:#f59e0b;"></div>
+          <div class="mandi-name">Karnal Mandi</div>
+          <div class="mandi-dist">22 km दूर</div>
+          <div class="mandi-badge" style="background:var(--amber-500);">DELAYED</div>
+        </div>
+        <div class="crop-list">
+          <div class="crop-row" onclick="showCropDetail('गेहूं','Wheat')">
+            <div class="crop-emoji">🌾</div>
+            <div class="crop-info">
+              <div class="crop-name">Wheat <span style="color:var(--text-400);font-size:11px">गेहूं</span></div>
+              <div class="crop-name-hi">Min ₹2,120 · Max ₹2,380</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹2,290</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change up">↑ 1.8%</div>
+          </div>
+          <div class="crop-row" onclick="showCropDetail('सरसों','Mustard')">
+            <div class="crop-emoji">🟡</div>
+            <div class="crop-info">
+              <div class="crop-name">Mustard <span style="color:var(--text-400);font-size:11px">सरसों</span></div>
+              <div class="crop-name-hi">Min ₹5,200 · Max ₹5,800</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹5,450</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change up">↑ 3.2%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AZADPUR MANDI -->
+      <div class="card mandi-card" data-category="mandi">
+        <div class="card-header">
+          <div class="mandi-live-dot"></div>
+          <div class="mandi-name">Azadpur Mandi</div>
+          <div class="mandi-dist">120 km दूर</div>
+          <div class="mandi-badge">LIVE</div>
+        </div>
+        <div class="crop-list">
+          <div class="crop-row" onclick="showCropDetail('टमाटर','Tomato')">
+            <div class="crop-emoji">🍅</div>
+            <div class="crop-info">
+              <div class="crop-name">Tomato <span style="color:var(--text-400);font-size:11px">टमाटर</span></div>
+              <div class="crop-name-hi">Min ₹1,200 · Max ₹2,000</div>
+            </div>
+            <div class="crop-prices">
+              <div class="crop-modal-price">₹1,650</div>
+              <div class="crop-range">Modal / Quintal</div>
+            </div>
+            <div class="crop-change up">↑ 8.5%</div>
+          </div>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-500);">
+          <span>💡</span>
+          <span>Azadpur में <strong style="color:var(--green-700)">₹550 ज़्यादा</strong> मिल रहा है टमाटर पर — ट्रांसपोर्ट cost देखें</span>
+        </div>
+      </div>
+
+      <!-- PEER FARMER REPORTS -->
+      <div class="section-header">
+        <div class="section-title">👥 Peer Farmer Reports <span class="section-sub">आज के real deals</span></div>
+        <button class="see-all">सब देखें</button>
+      </div>
+
+      <!-- FARMER REPORT 1 -->
+      <div class="card farmer-report" data-category="mandi">
+        <div class="card-header" style="background:var(--amber-50)">
+          <div class="farmer-avatar">👨‍🌾</div>
+          <div class="farmer-info">
+            <div class="farmer-name">Suresh Yadav</div>
+            <div class="farmer-meta">📍 Raj Nagar, 8 km · 2 घंटे पहले</div>
+          </div>
+          <div class="verified-badge">✅ Verified</div>
+        </div>
+        <div class="report-detail">
+          <div class="detail-cell">
+            <div class="detail-label">फसल</div>
+            <div class="detail-value">🌾 Wheat</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">मात्रा</div>
+            <div class="detail-value">18 Quintal</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">बेचा</div>
+            <div class="detail-value">Jind Mandi</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">मिला दाम</div>
+            <div class="detail-value" style="color:var(--green-700)">₹2,310/Q</div>
+          </div>
+        </div>
+        <div class="profit-banner">
+          <div>
+            <div class="profit-label">आज Jind rate से ज़्यादा मिला</div>
+            <div style="font-size:11px;opacity:0.8">Modal ₹2,275 से +₹35/quintal</div>
+          </div>
+          <div>
+            <div class="profit-label" style="text-align:right">Total Extra</div>
+            <div class="profit-amount">+₹630 🎉</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FARMER REPORT 2 -->
+      <div class="card farmer-report" data-category="mandi">
+        <div class="card-header" style="background:var(--amber-50)">
+          <div class="farmer-avatar">👩‍🌾</div>
+          <div class="farmer-info">
+            <div class="farmer-name">Kamla Devi</div>
+            <div class="farmer-meta">📍 Aleva, 14 km · 4 घंटे पहले</div>
+          </div>
+          <div class="verified-badge">✅ Verified</div>
+        </div>
+        <div class="report-detail">
+          <div class="detail-cell">
+            <div class="detail-label">फसल</div>
+            <div class="detail-value">🧅 Onion</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">मात्रा</div>
+            <div class="detail-value">30 Quintal</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">बेचा</div>
+            <div class="detail-value">Karnal</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-label">मिला दाम</div>
+            <div class="detail-value" style="color:var(--red-500)">₹1,480/Q</div>
+          </div>
+        </div>
+        <div class="profit-banner" style="background:linear-gradient(135deg,var(--red-500),#9b2c2c)">
+          <div>
+            <div class="profit-label">Rate थोड़ा कम मिला आज</div>
+            <div style="font-size:11px;opacity:0.8">Modal ₹1,550 से -₹70/quintal</div>
+          </div>
+          <div>
+            <div class="profit-label" style="text-align:right">Total कम</div>
+            <div class="profit-amount">-₹2,100 ⚠️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSPORT SECTION -->
+      <div class="section-header">
+        <div class="section-title">🚛 Nearby Transport</div>
+        <button class="see-all">सब देखें</button>
+      </div>
+
+      <div class="card transport-card" data-category="transport">
+        <div class="card-header">
+          <div class="vehicle-icon-wrap">🚛</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:800;color:var(--text-900)">Ravi Tempo Service</div>
+            <div style="font-size:11px;color:var(--text-500)">📍 Jind · 2 km · ⭐ 4.7 (83 trips)</div>
+          </div>
+          <div class="avail-badge avail">उपलब्ध</div>
+        </div>
+        <div class="card-body" style="display:flex;align-items:center;gap:14px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-500)">सामान्य दर</div>
+            <div class="price-tag">₹2,200</div>
+            <div class="price-unit">Jind → Karnal/trip</div>
+          </div>
+          <div style="flex:1;text-align:right">
+            <div style="font-size:11px;color:var(--text-500)">Group Pooled Rate</div>
+            <div style="font-size:22px;font-weight:900;color:var(--green-700)">₹1,800</div>
+            <div class="price-unit">3+ farmers साथ</div>
+          </div>
+        </div>
+        <div class="card-footer" style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" style="flex:1;font-size:13px;" onclick="showToast('📞','Ravi Ji को call करें: 98765-43210')">📞 Call</button>
+          <button class="btn btn-primary" style="flex:1;font-size:13px;" onclick="showScreen('cluster')">🤝 Pool करें</button>
+        </div>
+      </div>
+
+      <div class="card transport-card" data-category="transport">
+        <div class="card-header">
+          <div class="vehicle-icon-wrap">🚚</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:800;color:var(--text-900)">Deepak Truck</div>
+            <div style="font-size:11px;color:var(--text-500)">📍 Narwana · 12 km · ⭐ 4.5 (120 trips)</div>
+          </div>
+          <div class="avail-badge avail">उपलब्ध</div>
+        </div>
+        <div class="card-body" style="display:flex;align-items:center;gap:14px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-500)">सामान्य दर</div>
+            <div class="price-tag">₹4,500</div>
+            <div class="price-unit">Jind → Delhi/trip</div>
+          </div>
+          <div style="flex:1;text-align:right">
+            <div style="font-size:11px;color:var(--text-500)">Group Pooled Rate</div>
+            <div style="font-size:22px;font-weight:900;color:var(--green-700)">₹3,200</div>
+            <div class="price-unit">5+ farmers साथ</div>
+          </div>
+        </div>
+        <div class="card-footer" style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" style="flex:1;font-size:13px;" onclick="showToast('📞','Deepak Ji को call करें: 98123-45678')">📞 Call</button>
+          <button class="btn btn-primary" style="flex:1;font-size:13px;" onclick="showScreen('cluster')">🤝 Pool करें</button>
+        </div>
+      </div>
+
+      <!-- SEEDS & FERTILIZER -->
+      <div class="section-header">
+        <div class="section-title">🌱 Seeds & Fertilizer</div>
+        <button class="see-all">सब देखें</button>
+      </div>
+
+      <div class="card dealer-card" data-category="fertilizer">
+        <div class="card-header" style="background:var(--amber-50)">
+          <div style="width:44px;height:44px;background:var(--amber-100);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🧪</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:800;color:var(--text-900)">Kisaan Agro Centre</div>
+            <div style="font-size:11px;color:var(--text-500)">📍 Jind Market · 3 km · ⭐ 4.8</div>
+          </div>
+          <div class="avail-badge avail">खुला</div>
+        </div>
+        <div class="product-tags">
+          <div class="product-tag">Urea ₹267/bag</div>
+          <div class="product-tag">DAP ₹1,350/bag</div>
+          <div class="product-tag">MOP ₹960/bag</div>
+          <div class="product-tag">NPK 10-26-26</div>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:12px;color:var(--green-700);font-weight:700">🎁 Bulk Discount: 50+ bags पर 8% छूट</div>
+          <button class="btn btn-amber" style="padding:8px 14px;font-size:12px;" onclick="showScreen('cluster')">Pool करें</button>
+        </div>
+      </div>
+
+      <div class="card dealer-card" data-category="seeds">
+        <div class="card-header" style="background:var(--green-50)">
+          <div style="width:44px;height:44px;background:var(--green-100);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🌱</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:800;color:var(--text-900)">Haryana Seed Store</div>
+            <div style="font-size:11px;color:var(--text-500)">📍 Narwana · 10 km · ⭐ 4.6</div>
+          </div>
+          <div class="avail-badge avail">खुला</div>
+        </div>
+        <div class="product-tags">
+          <div class="product-tag" style="background:var(--green-50);border-color:var(--green-200,#a7d9b8);color:var(--green-700)">HD-3086 Wheat</div>
+          <div class="product-tag" style="background:var(--green-50);border-color:var(--green-200,#a7d9b8);color:var(--green-700)">PBW-550</div>
+          <div class="product-tag" style="background:var(--green-50);border-color:var(--green-200,#a7d9b8);color:var(--green-700)">K-307 Mustard</div>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:12px;color:var(--green-700);font-weight:700">🎁 100 kg+ order पर free delivery</div>
+          <button class="btn btn-primary" style="padding:8px 14px;font-size:12px;" onclick="showToast('📦','Order placed!')">Order</button>
+        </div>
+      </div>
+
+      <!-- WISPR TIP -->
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-text">
+          <strong>Voice Tip:</strong> नीचे 🎙️ दबाएं और बोलें — <em>"15 quintal gehu Jind mandi le jaana hai mangalwar ko"</em> — Sabki Mandi automatically सब fill कर देगी!
+        </div>
+      </div>
+
+    </div><!-- /scroll-content -->
+  </div><!-- /screen-home -->
+
+
+  <!-- ========== SCREEN 2: CLUSTER ========== -->
+  <div class="screen" id="screen-cluster" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+
+    <div class="cluster-hero">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <button class="icon-btn" onclick="showScreen('home')" style="background:rgba(255,255,255,0.2);flex-shrink:0;">←</button>
+        <div class="cluster-hero-title">🤝 Smart Clusters</div>
+      </div>
+      <div class="cluster-hero-sub">मिलकर बचाएं — Group Buying & Pooled Transport</div>
+      <div class="cluster-stats">
+        <div class="stat-box">
+          <div class="stat-num">12</div>
+          <div class="stat-lbl">Active Clusters</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">48</div>
+          <div class="stat-lbl">Farmers Joined</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">₹2.3L</div>
+          <div class="stat-lbl">Total Savings</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-bottom:calc(var(--safe-bottom) + 90px);">
+
+      <div class="info-box info" style="margin:0">
+        <div class="info-box-icon">📍</div>
+        <div class="info-box-text">आपके 10 km के अंदर मिलते-जुलते किसान automatically group हो जाते हैं। नीचे अपने cluster से जुड़ें।</div>
+      </div>
+
+      <!-- CLUSTER CARD 1 — TRANSPORT -->
+      <div class="cluster-card">
+        <div class="cluster-card-header">
+          <div class="cluster-emoji">🚛</div>
+          <div class="cluster-info">
+            <div class="cluster-title">Wheat Transport Cluster</div>
+            <div class="cluster-meta">📍 Raj Nagar area · 10 km radius · इस मंगलवार</div>
+          </div>
+          <div class="cluster-status">🔥 भरने वाला</div>
+        </div>
+        <div class="farmers-row">
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Suresh (18Q)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👩‍🌾</div>Meena (22Q)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Jasvir (15Q)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Kuldeep (10Q)</div>
+          <div class="farmer-chip" style="background:var(--green-50);border-color:var(--green-200,#a7d9b8);color:var(--green-700);">+ आप?</div>
+        </div>
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-500);margin-bottom:6px;font-weight:600;">Combined Harvest</div>
+          <div style="font-size:22px;font-weight:900;color:var(--green-900)">65 Quintals 🌾</div>
+          <div style="font-size:12px;color:var(--text-500)">4 किसान · Jind → Karnal Mandi · 3 Tempos needed</div>
+        </div>
+        <div class="cost-compare">
+          <div class="cost-box individual">
+            <div class="cost-label">Individual Cost</div>
+            <div class="cost-amt">₹2,200</div>
+            <div class="cost-sub">per trip/farmer</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="cost-box pooled">
+            <div class="cost-label">Pooled Rate</div>
+            <div class="cost-amt">₹1,800</div>
+            <div class="cost-sub">per trip/farmer</div>
+          </div>
+        </div>
+        <div class="savings-bar">
+          <div class="savings-label">आपकी बचत per trip</div>
+          <div class="savings-amt">₹400 बचेगा! 🎉</div>
+        </div>
+        <button class="join-btn" id="joinBtn1" onclick="joinCluster(1)">
+          🤝 Cluster में जुड़ें — 1 tap
+        </button>
+      </div>
+
+      <!-- CLUSTER CARD 2 — FERTILIZER GROUP BUY -->
+      <div class="cluster-card">
+        <div class="cluster-card-header">
+          <div class="cluster-emoji">🧪</div>
+          <div class="cluster-info">
+            <div class="cluster-title">DAP Fertilizer Group Buy</div>
+            <div class="cluster-meta">📍 Jind Market · 5 km radius · अगले 3 दिन</div>
+          </div>
+          <div class="cluster-status" style="background:var(--green-100);color:var(--green-700);">✅ Open</div>
+        </div>
+        <div class="farmers-row">
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Ram (25 bags)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👩‍🌾</div>Sunita (30 bags)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Ajay (20 bags)</div>
+          <div class="farmer-chip" style="background:var(--amber-50);border-color:var(--amber-200,#f8d08b);color:var(--amber-500);">+ 2 और चाहिए</div>
+        </div>
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-500);margin-bottom:4px;font-weight:600;">Current Pool</div>
+          <div style="font-size:22px;font-weight:900;color:var(--green-900)">75 DAP Bags 🧪</div>
+          <div style="font-size:12px;color:var(--text-500)">3 किसान · 25 more bags needed for max discount</div>
+          <div style="margin-top:8px;background:var(--border);border-radius:6px;height:8px;overflow:hidden;">
+            <div style="width:75%;height:100%;background:var(--amber-400);border-radius:6px;transition:width 0.5s;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-500);margin-top:4px;">75/100 bags — 75% भरा</div>
+        </div>
+        <div class="cost-compare">
+          <div class="cost-box individual">
+            <div class="cost-label">MRP Rate</div>
+            <div class="cost-amt">₹1,350</div>
+            <div class="cost-sub">per bag retail</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="cost-box pooled">
+            <div class="cost-label">Bulk Rate</div>
+            <div class="cost-amt">₹1,243</div>
+            <div class="cost-sub">100+ bags (8% off)</div>
+          </div>
+        </div>
+        <div class="savings-bar">
+          <div class="savings-label">25 bags पर बचत</div>
+          <div class="savings-amt">₹2,675 बचेगा! 🎉</div>
+        </div>
+        <button class="join-btn" id="joinBtn2" onclick="joinCluster(2)">
+          🌱 Group Buy में जुड़ें — 1 tap
+        </button>
+      </div>
+
+      <!-- CLUSTER CARD 3 — SEEDS -->
+      <div class="cluster-card">
+        <div class="cluster-card-header">
+          <div class="cluster-emoji">🌾</div>
+          <div class="cluster-info">
+            <div class="cluster-title">HD-3086 Wheat Seed Order</div>
+            <div class="cluster-meta">📍 Narwana · 10 km radius · Rabi Season</div>
+          </div>
+          <div class="cluster-status" style="background:var(--blue-100);color:var(--blue-500);">📦 Ordering</div>
+        </div>
+        <div class="farmers-row">
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Birbal (50kg)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👩‍🌾</div>Parveen (100kg)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Dharam (75kg)</div>
+          <div class="farmer-chip"><div class="farmer-chip-avatar">👨‍🌾</div>Satpal (80kg)</div>
+          <div class="farmer-chip" style="background:var(--green-50);border-color:var(--green-200,#a7d9b8);color:var(--green-700);">+ आप?</div>
+        </div>
+        <div class="cost-compare">
+          <div class="cost-box individual">
+            <div class="cost-label">Market Rate</div>
+            <div class="cost-amt">₹65/kg</div>
+            <div class="cost-sub">local shop</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="cost-box pooled">
+            <div class="cost-label">Bulk Direct</div>
+            <div class="cost-amt">₹52/kg</div>
+            <div class="cost-sub">300+ kg order</div>
+          </div>
+        </div>
+        <div class="savings-bar">
+          <div class="savings-label">50 kg पर बचत</div>
+          <div class="savings-amt">₹650 बचेगा! 🌾</div>
+        </div>
+        <button class="join-btn" id="joinBtn3" onclick="joinCluster(3)">
+          🌱 Seed Order में जुड़ें — 1 tap
+        </button>
+      </div>
+
+    </div>
+  </div><!-- /screen-cluster -->
+
+
+  <!-- ========== SCREEN 3: DEAL RECEIPT ========== -->
+  <div class="screen" id="screen-deal" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+
+    <div class="call-banner">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <button class="icon-btn" onclick="showScreen('home')" style="background:rgba(255,255,255,0.2);">←</button>
+        <div class="call-title">📋 Group Call Notetaker</div>
+      </div>
+      <div class="call-sub">Wispr Flow powered · सभी participants को transparent record</div>
+      <div class="participants-row">
+        <div class="participant-chip">👨‍🌾 Suresh <span class="participant-role">/ Farmer</span></div>
+        <div class="participant-chip">👩‍🌾 Meena <span class="participant-role">/ Farmer</span></div>
+        <div class="participant-chip">👨‍🌾 Jasvir <span class="participant-role">/ Farmer</span></div>
+        <div class="participant-chip">🚛 Ravi Sharma <span class="participant-role">/ Transporter</span></div>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-bottom:calc(var(--safe-bottom) + 90px);">
+
+      <!-- Paste transcript area -->
+      <div class="card" style="border:none;">
+        <div class="card-header" style="background:var(--off-white);">
+          <span style="font-size:16px">🎙️</span>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:800;">Call Transcript Paste करें</div>
+            <div style="font-size:11px;color:var(--text-500)">Audio note, WhatsApp text, या call notes</div>
+          </div>
+          <div class="wispr-logo">WISPR</div>
+        </div>
+        <div class="card-body">
+          <textarea class="paste-area" id="transcriptPaste" rows="5" placeholder="यहाँ call transcript paste करें या mic से record करें...
+
+Example:
+Ravi bhai ne kaha 10 tempo denge ₹1,800 per trip pe...
+Total 65 quintal wheat, agle mangalwar tak..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-secondary" style="flex:1;font-size:13px;" onclick="loadSampleTranscript()">📋 Sample Load</button>
+            <button class="btn btn-primary" style="flex:1;font-size:13px;" onclick="extractDeal()">✨ AI Extract करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal Card (shown after extraction) -->
+      <div id="dealCardSection" style="display:none;">
+
+        <div class="deal-card">
+          <div class="deal-card-header">
+            <div style="flex:1">
+              <div class="deal-card-title">✅ Verified Deal Receipt</div>
+              <div class="deal-card-sub">30 Nov 2024 · Jind Wheat Transport Deal</div>
+            </div>
+            <div class="verified-seal">🔐<br>VERIFIED<br>RECEIPT</div>
+          </div>
+
+          <div class="deal-fields">
+            <div class="deal-field">
+              <div class="deal-field-icon">🚛</div>
+              <div class="deal-field-info">
+                <div class="deal-field-label">Service / सेवा</div>
+                <div class="deal-field-value">Wheat Transport · Jind → Karnal</div>
+                <div class="deal-field-sub">Ravi Tempo Service (Ravi Sharma)</div>
+              </div>
+            </div>
+            <div class="deal-field">
+              <div class="deal-field-icon">💰</div>
+              <div class="deal-field-info">
+                <div class="deal-field-label">Agreed Rate / तय दाम</div>
+                <div class="deal-field-value" style="color:var(--green-700)">₹1,800 per vehicle per trip</div>
+                <div class="deal-field-sub">Negotiated down from ₹2,200 (18% savings)</div>
+              </div>
+            </div>
+            <div class="deal-field">
+              <div class="deal-field-icon">🚐</div>
+              <div class="deal-field-info">
+                <div class="deal-field-label">Vehicles Locked / गाड़ियाँ</div>
+                <div class="deal-field-value">10 Tempos Confirmed ✅</div>
+                <div class="deal-field-sub">Total cost: ₹18,000 · Split: ₹4,500/farmer</div>
+              </div>
+            </div>
+            <div class="deal-field">
+              <div class="deal-field-icon">🌾</div>
+              <div class="deal-field-info">
+                <div class="deal-field-label">Total Quantity / कुल माल</div>
+                <div class="deal-field-value">65 Quintals Wheat</div>
+                <div class="deal-field-sub">4 farmers pooled · 3 tempos load / trip</div>
+              </div>
+            </div>
+            <div class="deal-field">
+              <div class="deal-field-icon">📅</div>
+              <div class="deal-field-info">
+                <div class="deal-field-label">Pickup Date / तारीख</div>
+                <div class="deal-field-value">मंगलवार, 3 Dec 2024</div>
+                <div class="deal-field-sub">Pickup: 7:00 AM · From: Raj Nagar Chowk</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-section">
+            <div class="timeline-title">⏱️ Key Moments — Call Highlights</div>
+            <div class="timeline-item">
+              <div class="timeline-time">[00:42]</div>
+              <div class="timeline-event">Ravi Ji ने <strong>₹2,000/trip</strong> का पहला rate दिया</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">[01:15]</div>
+              <div class="timeline-event">Suresh Ji ने बताया — <strong>65 quintal wheat</strong>, अगले मंगलवार</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">[01:42]</div>
+              <div class="timeline-event">🔑 <strong>Transporter ने 10 tempos locked किए ₹1,800/trip पर</strong> — final deal</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">[02:18]</div>
+              <div class="timeline-event">Meena Ji ने advance payment <strong>₹500/farmer</strong> confirm किया</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">[02:55]</div>
+              <div class="timeline-event">Pickup point confirm — <strong>Raj Nagar Chowk, 7 AM</strong></div>
+            </div>
+          </div>
+
+          <div class="signature-row">
+            <div class="signatory">
+              <div class="signatory-check">✅</div>
+              <div class="signatory-name">Suresh Yadav</div>
+              <div class="signatory-role">Farmer · 18 Q</div>
+            </div>
+            <div class="signatory">
+              <div class="signatory-check">✅</div>
+              <div class="signatory-name">Meena Devi</div>
+              <div class="signatory-role">Farmer · 22 Q</div>
+            </div>
+            <div class="signatory">
+              <div class="signatory-check">✅</div>
+              <div class="signatory-name">Ravi Sharma</div>
+              <div class="signatory-role">Transporter</div>
+            </div>
+            <div class="signatory">
+              <div class="signatory-check">⏳</div>
+              <div class="signatory-name">Jasvir Singh</div>
+              <div class="signatory-role">Pending</div>
+            </div>
+          </div>
+
+          <div style="padding:12px 16px;display:flex;gap:8px;">
+            <button class="btn btn-secondary" style="flex:1;font-size:13px;" onclick="showToast('📤','Receipt WhatsApp पर share किया')">📤 Share</button>
+            <button class="btn btn-primary" style="flex:1;font-size:13px;" onclick="showToast('💾','Receipt saved!')">💾 Save करें</button>
+          </div>
+        </div>
+
+      </div><!-- /dealCardSection -->
+
+      <div class="info-box tip">
+        <div class="info-box-icon">🎙️</div>
+        <div class="info-box-text">
+          <strong>Wispr Flow Notetaker:</strong> Group call के दौरान यह automatically key moments, prices, और decisions record करता है। सभी members को real-time update मिलता है।
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /screen-deal -->
+
+
+  <!-- ========== SCREEN 4: PROFILE ========== -->
+  <div class="screen" id="screen-profile" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+    <div class="profile-header">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <button class="icon-btn" onclick="showScreen('home')" style="background:rgba(255,255,255,0.2);">←</button>
+        <div style="font-size:16px;font-weight:800;">मेरी Profile</div>
+      </div>
+      <div class="profile-avatar-lg">👨‍🌾</div>
+      <div class="profile-name">Ramesh Kumar</div>
+      <div class="profile-meta">📍 Jind, Haryana · 🌾 Wheat Farmer</div>
+      <div class="profile-badges">
+        <div class="badge badge-green">✅ Verified Farmer</div>
+        <div class="badge badge-amber">⭐ 4.9 Rating</div>
+        <div class="badge badge-blue">🔗 48 Deals Done</div>
+      </div>
+    </div>
+    <div class="scroll-content" style="padding:0;padding-bottom:calc(var(--safe-bottom) + 80px);">
+      <div style="padding:14px 16px;background:var(--card-bg);border-bottom:1px solid var(--border);">
+        <div style="font-size:12px;color:var(--text-500);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">मेरा Farm</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="detail-cell"><div class="detail-label">ज़मीन</div><div class="detail-value">8 Acres</div></div>
+          <div class="detail-cell"><div class="detail-label">फसल</div><div class="detail-value">🌾 Wheat</div></div>
+          <div class="detail-cell"><div class="detail-label">ज़िला</div><div class="detail-value">Jind, HR</div></div>
+          <div class="detail-cell"><div class="detail-label">Total Savings</div><div class="detail-value" style="color:var(--green-700)">₹12,400</div></div>
+        </div>
+      </div>
+      <div class="profile-menu">
+        <div class="menu-item" onclick="showToast('📊','मेरे deals देख रहे हैं')"><span class="menu-icon">📊</span>मेरे Deals &amp; History<span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="showToast('🔔','Notifications settings')"><span class="menu-icon">🔔</span>Notifications<span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="showToast('🌍','भाषा बदलें')"><span class="menu-icon">🌍</span>भाषा / Language<span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="showToast('🔒','KYC verified है')"><span class="menu-icon">🔒</span>KYC &amp; Verification<span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="showToast('🤝','Referral code: RAMESH123')"><span class="menu-icon">🤝</span>दोस्त को Refer करें<span class="menu-arrow">›</span></div>
+        <div class="menu-item" onclick="showToast('❓','Help centre open किया')"><span class="menu-icon">❓</span>Help &amp; Support<span class="menu-arrow">›</span></div>
+      </div>
+    </div>
+  </div><!-- /screen-profile -->
+
+
+  <!-- ======= BOTTOM NAV ======= -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="showScreen('home')">
+      <div class="nav-icon-wrap"><div class="nav-icon">🏠</div></div>
+      <div class="nav-label">Home</div>
+    </div>
+    <div class="nav-item" id="nav-rates" onclick="filterAndShow()">
+      <div class="nav-icon-wrap"><div class="nav-icon">📊</div></div>
+      <div class="nav-label">Rates</div>
+    </div>
+    <div class="nav-item" style="flex:1.4;" onclick="openVoiceModal('post')">
+      <!-- center mic space — FAB covers this -->
+      <div style="height:50px;"></div>
+    </div>
+    <div class="nav-item" id="nav-cluster" onclick="showScreen('cluster')">
+      <div class="nav-icon-wrap"><div class="nav-icon">🤝</div></div>
+      <div class="nav-label">Cluster</div>
+    </div>
+    <div class="nav-item" id="nav-profile" onclick="showScreen('profile')">
+      <div class="nav-icon-wrap"><div class="nav-icon">👤</div></div>
+      <div class="nav-label">Profile</div>
+    </div>
+  </div>
+
+  <!-- ======= FLOATING MIC FAB ======= -->
+  <button class="mic-fab" id="micFab" onclick="openVoiceModal('post')" aria-label="Speak to Sabki Mandi">
+    🎙️
+  </button>
+
+  <!-- ======= VOICE MODAL ======= -->
+  <div class="modal-overlay" id="voiceModal" onclick="handleModalClick(event)">
+    <div class="modal-sheet" id="voiceSheet">
+      <div class="modal-handle"></div>
+
+      <div class="modal-title">🎙️ Sabki Mandi से बात करें</div>
+      <div class="modal-sub">Hindi या Hinglish में बोलें — हम समझेंगे!</div>
+
+      <div class="wispr-attr">
+        <span class="wispr-logo">WISPR FLOW</span>
+        <span>Voice AI · Custom Agri Dictionary</span>
+      </div>
+
+      <!-- Wave animation -->
+      <div class="mic-wave-container" id="waveContainer">
+        <div class="wave-bar idle" id="wb1"></div>
+        <div class="wave-bar idle" id="wb2"></div>
+        <div class="wave-bar idle" id="wb3"></div>
+        <div class="wave-bar idle" id="wb4"></div>
+        <div class="wave-bar idle" id="wb5"></div>
+        <div class="wave-bar idle" id="wb6"></div>
+        <div class="wave-bar idle" id="wb7"></div>
+        <div class="wave-bar idle" id="wb8"></div>
+        <div class="wave-bar idle" id="wb9"></div>
+      </div>
+
+      <!-- Live transcript -->
+      <div class="transcript-box" id="transcriptBox">
+        <span class="placeholder" id="transcriptPlaceholder">यहाँ आपकी आवाज़ दिखेगी...</span>
+        <span id="transcriptText" style="display:none;"></span>
+        <div class="transcript-wispr-label">WISPR FLOW LIVE</div>
+      </div>
+
+      <!-- Structured confirmation card -->
+      <div class="structured-card" id="structuredCard">
+        <div class="structured-card-title">✅ समझा गया — Confirm करें</div>
+        <div class="structured-row">
+          <span class="structured-key">🌾 फसल / Crop</span>
+          <span class="structured-val" id="sc-crop">—</span>
+        </div>
+        <div class="structured-row">
+          <span class="structured-key">⚖️ मात्रा / Quantity</span>
+          <span class="structured-val" id="sc-qty">—</span>
+        </div>
+        <div class="structured-row">
+          <span class="structured-key">📅 तारीख / Date</span>
+          <span class="structured-val" id="sc-date">—</span>
+        </div>
+        <div class="structured-row">
+          <span class="structured-key">📍 मंडी / Location</span>
+          <span class="structured-val" id="sc-loc">—</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div id="voiceActions" style="display:none;">
+        <button class="btn btn-primary btn-block mb-8" onclick="publishVoicePost()">
+          ✅ 1-Tap Publish करें — Live Feed पर
+        </button>
+        <button class="btn btn-secondary btn-block" onclick="closeVoiceModal()">
+          ✏️ Edit करें
+        </button>
+      </div>
+
+      <!-- Main mic button -->
+      <div id="micBtnWrap" style="text-align:center;padding:8px 0 0;">
+        <button class="mic-modal-btn" id="micModalBtn" onclick="toggleRecording()">🎙️</button>
+        <div class="mic-hint" id="micHint">दबाएं और बोलें</div>
+      </div>
+
+      <!-- Example phrases -->
+      <div style="margin-top:16px;">
+        <div style="font-size:11px;color:var(--text-400);text-align:center;margin-bottom:8px;font-weight:600;letter-spacing:0.5px;">EXAMPLES — TRY THESE</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button class="transcript-example" onclick="simulateVoice(0)" style="background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:left;font-size:12px;color:var(--text-700);cursor:pointer;">
+            🗣️ "15 quintal... nahi <strong>18 quintal gehu</strong> hai, agle <strong>mangalwar Jind</strong> mandi le jaana hai"
+          </button>
+          <button class="transcript-example" onclick="simulateVoice(1)" style="background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:left;font-size:12px;color:var(--text-700);cursor:pointer;">
+            🗣️ "Aaj <strong>Karnal mandi</strong> mein <strong>sarson ka bhav</strong> kya hai?"
+          </button>
+          <button class="transcript-example" onclick="simulateVoice(2)" style="background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:left;font-size:12px;color:var(--text-700);cursor:pointer;">
+            🗣️ "50 bori <strong>DAP chahiye</strong>, Jind dealer se, kal tak"
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= TOAST CONTAINER ======= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+</div><!-- /app-shell -->
+
+<script>
+/* ===== STATE ===== */
+let currentScreen = 'home';
+let isRecording   = false;
+let recordingTimer = null;
+let speechRecognition = null;
+let joinedClusters = {};
+
+/* ===== SCREEN NAVIGATION ===== */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  const target = document.getElementById('screen-' + name);
+  if (target) {
+    target.classList.add('active');
+    target.style.display = 'flex';
+  }
+  // Update nav active states
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+
+  // Show/hide location bar & filter tabs for certain screens
+  const locBar = document.getElementById('locBar');
+  const filterTabs = document.getElementById('filterTabs');
+  if (name === 'home') {
+    locBar && (locBar.style.display = '');
+    filterTabs && (filterTabs.style.display = '');
+  } else {
+    locBar && (locBar.style.display = 'none');
+    filterTabs && (filterTabs.style.display = 'none');
+  }
+  currentScreen = name;
+}
+
+function filterAndShow() {
+  showScreen('home');
+  document.getElementById('nav-rates') && document.getElementById('nav-rates').classList.add('active');
+  filterTab(document.querySelector('.tab-pill:nth-child(2)'), 'mandi');
+  document.querySelector('.tab-pill:nth-child(2)').classList.add('active');
+}
+
+/* ===== FILTER TABS ===== */
+function filterTab(el, category) {
+  document.querySelectorAll('.tab-pill').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('[data-category]').forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* ===== VOICE MODAL ===== */
+function openVoiceModal(mode) {
+  const overlay = document.getElementById('voiceModal');
+  overlay.classList.add('visible');
+  resetVoiceModal();
+}
+
+function closeVoiceModal() {
+  const overlay = document.getElementById('voiceModal');
+  overlay.classList.remove('visible');
+  stopRecording();
+}
+
+function handleModalClick(e) {
+  if (e.target === document.getElementById('voiceModal')) {
+    closeVoiceModal();
+  }
+}
+
+function resetVoiceModal() {
+  document.getElementById('transcriptPlaceholder').style.display = '';
+  document.getElementById('transcriptText').style.display = 'none';
+  document.getElementById('transcriptText').textContent = '';
+  document.getElementById('structuredCard').classList.remove('show');
+  document.getElementById('voiceActions').style.display = 'none';
+  document.getElementById('micBtnWrap').style.display = '';
+  setWaveIdle();
+  isRecording = false;
+  const btn = document.getElementById('micModalBtn');
+  btn.classList.remove('recording');
+  btn.textContent = '🎙️';
+  document.getElementById('micHint').textContent = 'दबाएं और बोलें';
+  document.getElementById('micFab').classList.remove('listening');
+}
+
+/* ===== RECORDING TOGGLE ===== */
+function toggleRecording() {
+  if (isRecording) {
+    stopRecording();
+  } else {
+    startRecording();
+  }
+}
+
+function startRecording() {
+  isRecording = true;
+  const btn = document.getElementById('micModalBtn');
+  btn.classList.add('recording');
+  btn.textContent = '⏹️';
+  document.getElementById('micHint').textContent = 'बोल रहे हैं... रोकने के लिए दबाएं';
+  document.getElementById('micFab').classList.add('listening');
+  setWaveActive();
+
+  // Try Web Speech API first (Wispr Flow fallback)
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    speechRecognition = new SR();
+    speechRecognition.lang = 'hi-IN';
+    speechRecognition.interimResults = true;
+    speechRecognition.continuous = true;
+    speechRecognition.maxAlternatives = 1;
+
+    speechRecognition.onresult = (event) => {
+      let interim = '', final = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const t = event.results[i][0].transcript;
+        if (event.results[i].isFinal) final += t;
+        else interim += t;
+      }
+      showLiveTranscript(final || interim);
+    };
+
+    speechRecognition.onerror = () => {
+      // fallback to simulation
+      runSimulatedRecording();
+    };
+
+    speechRecognition.onend = () => {
+      if (isRecording) stopRecording();
+    };
+
+    try {
+      speechRecognition.start();
+      return;
+    } catch(e) {}
+  }
+
+  // Simulated fallback
+  runSimulatedRecording();
+}
+
+function runSimulatedRecording() {
+  const phrases = [
+    "15 quintal... nahi 18 quintal gehu hai...",
+    "15 quintal... nahi 18 quintal gehu hai, agle mangalwar Jind mandi le jaana hai"
+  ];
+  let idx = 0;
+  showLiveTranscript(phrases[0]);
+  recordingTimer = setTimeout(() => {
+    showLiveTranscript(phrases[1]);
+    setTimeout(() => {
+      stopRecording();
+      processTranscript(phrases[1]);
+    }, 1200);
+  }, 2200);
+}
+
+function stopRecording() {
+  isRecording = false;
+  if (speechRecognition) {
+    try { speechRecognition.stop(); } catch(e) {}
+    speechRecognition = null;
+  }
+  if (recordingTimer) { clearTimeout(recordingTimer); recordingTimer = null; }
+  const btn = document.getElementById('micModalBtn');
+  btn.classList.remove('recording');
+  btn.textContent = '🎙️';
+  document.getElementById('micHint').textContent = 'दबाएं और बोलें';
+  document.getElementById('micFab').classList.remove('listening');
+  setWaveIdle();
+
+  const rawText = document.getElementById('transcriptText').textContent;
+  if (rawText && rawText.length > 5) {
+    processTranscript(rawText);
+  }
+}
+
+function showLiveTranscript(text) {
+  document.getElementById('transcriptPlaceholder').style.display = 'none';
+  const el = document.getElementById('transcriptText');
+  el.style.display = '';
+  el.textContent = text;
+}
+
+/* ===== NLP PROCESSING — Agri Dictionary ===== */
+const agriDict = {
+  crops: {
+    'gehu': { name: 'Wheat', hi: 'गेहूं', emoji: '🌾' },
+    'gehun': { name: 'Wheat', hi: 'गेहूं', emoji: '🌾' },
+    'wheat': { name: 'Wheat', hi: 'गेहूं', emoji: '🌾' },
+    'sarson': { name: 'Mustard', hi: 'सरसों', emoji: '🟡' },
+    'mustard': { name: 'Mustard', hi: 'सरसों', emoji: '🟡' },
+    'tamatar': { name: 'Tomato', hi: 'टमाटर', emoji: '🍅' },
+    'pyaz': { name: 'Onion', hi: 'प्याज', emoji: '🧅' },
+    'dhan': { name: 'Paddy', hi: 'धान', emoji: '🌾' },
+    'chawal': { name: 'Rice', hi: 'चावल', emoji: '🍚' },
+    'makka': { name: 'Maize', hi: 'मक्का', emoji: '🌽' },
+    'baajra': { name: 'Bajra', hi: 'बाजरा', emoji: '🌾' },
+  },
+  inputs: {
+    'dap': { name: 'DAP', type: 'fertilizer', emoji: '🧪' },
+    'urea': { name: 'Urea', type: 'fertilizer', emoji: '🧪' },
+    'bori': { name: 'bags', unit: true },
+    'boriyan': { name: 'bags', unit: true },
+  },
+  mandis: {
+    'jind': 'Jind Mandi',
+    'karnal': 'Karnal Mandi',
+    'azadpur': 'Azadpur Mandi',
+    'delhi': 'Azadpur Mandi',
+    'narwana': 'Narwana Mandi',
+    'hisar': 'Hisar Mandi',
+    'rohtak': 'Rohtak Mandi',
+    'panipat': 'Panipat Mandi',
+  },
+  days: {
+    'mangalwar': 'मंगलवार (Tue 3 Dec)', 'tuesday': 'मंगलवार (Tue 3 Dec)',
+    'budhwar': 'बुधवार (Wed 4 Dec)',
+    'kal': 'कल (1 Dec 2024)',
+    'aaj': 'आज (30 Nov 2024)',
+    'parson': 'परसों (2 Dec 2024)',
+    'agle hafte': 'अगले हफ्ते',
+  }
+};
+
+function processTranscript(raw) {
+  const lower = raw.toLowerCase();
+
+  // Self-correction cleanup: "X... nahi Y" → keep Y
+  let cleaned = raw;
+  const correctionRegex = /(\d+\s+\w+)\.{2,3}\s*nah?i\s+(\d+\s+\w+)/gi;
+  cleaned = cleaned.replace(correctionRegex, (_, _before, after) => after);
+
+  // Extract numbers + unit
+  let qty = null;
+  const quintalMatch = lower.match(/(\d+)\s*(quintal|क्विंटल|kwint)/i);
+  const boriMatch = lower.match(/(\d+)\s*(bori|bag|थैले)/i);
+  if (quintalMatch) qty = quintalMatch[1] + ' Quintal';
+  else if (boriMatch) qty = boriMatch[1] + ' Bags';
+
+  // Extract crop
+  let crop = null;
+  for (const [key, val] of Object.entries(agriDict.crops)) {
+    if (lower.includes(key)) { crop = val.emoji + ' ' + val.name + ' (' + val.hi + ')'; break; }
+  }
+  for (const [key, val] of Object.entries(agriDict.inputs)) {
+    if (!crop && lower.includes(key) && !val.unit) { crop = val.emoji + ' ' + val.name; break; }
+  }
+
+  // Extract mandi
+  let loc = null;
+  for (const [key, val] of Object.entries(agriDict.mandis)) {
+    if (lower.includes(key)) { loc = val; break; }
+  }
+
+  // Extract date
+  let date = null;
+  for (const [key, val] of Object.entries(agriDict.days)) {
+    if (lower.includes(key)) { date = val; break; }
+  }
+
+  // Show cleaned transcript
+  const el = document.getElementById('transcriptText');
+  el.innerHTML = '<span style="color:var(--text-400);text-decoration:line-through;font-size:12px;">Raw: ' +
+    raw.substring(0, 60) + (raw.length > 60 ? '...' : '') + '</span><br>' +
+    '<span class="cleaned">✨ Cleaned: ' + cleaned + '</span>';
+
+  // Show structured card
+  document.getElementById('sc-crop').textContent = crop || '—';
+  document.getElementById('sc-qty').textContent  = qty  || '—';
+  document.getElementById('sc-date').textContent = date || '—';
+  document.getElementById('sc-loc').textContent  = loc  || '—';
+  document.getElementById('structuredCard').classList.add('show');
+  document.getElementById('voiceActions').style.display = '';
+  document.getElementById('micBtnWrap').style.display = 'none';
+}
+
+/* ===== SIMULATE VOICE EXAMPLES ===== */
+const exampleData = [
+  {
+    raw: "15 quintal... nahi 18 quintal gehu hai, agle mangalwar Jind mandi le jaana hai",
+    crop: '🌾 Wheat (गेहूं)', qty: '18 Quintal', date: 'मंगलवार (Tue 3 Dec)', loc: 'Jind Mandi'
+  },
+  {
+    raw: "Aaj Karnal mandi mein sarson ka bhav kya hai?",
+    crop: '🟡 Mustard (सरसों)', qty: '—', date: 'आज (30 Nov 2024)', loc: 'Karnal Mandi'
+  },
+  {
+    raw: "50 bori DAP chahiye, Jind dealer se, kal tak",
+    crop: '🧪 DAP', qty: '50 Bags', date: 'कल (1 Dec 2024)', loc: 'Jind Mandi'
+  }
+];
+
+function simulateVoice(idx) {
+  const d = exampleData[idx];
+  openVoiceModal('post');
+  setTimeout(() => {
+    // Animate wave
+    setWaveActive();
+    const btn = document.getElementById('micModalBtn');
+    btn.classList.add('recording');
+    btn.textContent = '⏹️';
+    document.getElementById('micHint').textContent = 'Processing...';
+
+    // Show raw first
+    showLiveTranscript(d.raw);
+
+    setTimeout(() => {
+      setWaveIdle();
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️';
+
+      const el = document.getElementById('transcriptText');
+      el.innerHTML = '<span style="color:var(--text-400);text-decoration:line-through;font-size:12px;">Raw: ' + d.raw + '</span><br><span class="cleaned">✨ Wispr Flow Cleaned &amp; Structured</span>';
+
+      document.getElementById('sc-crop').textContent = d.crop;
+      document.getElementById('sc-qty').textContent  = d.qty;
+      document.getElementById('sc-date').textContent = d.date;
+      document.getElementById('sc-loc').textContent  = d.loc;
+      document.getElementById('structuredCard').classList.add('show');
+      document.getElementById('voiceActions').style.display = '';
+      document.getElementById('micBtnWrap').style.display = 'none';
+      document.getElementById('micHint').textContent = 'दबाएं और बोलें';
+    }, 2000);
+  }, 100);
+}
+
+function publishVoicePost() {
+  closeVoiceModal();
+  showToast('✅', 'आपकी post Live Feed पर publish हो गई!');
+}
+
+/* ===== WAVE ANIMATIONS ===== */
+function setWaveActive() {
+  for (let i = 1; i <= 9; i++) {
+    const el = document.getElementById('wb' + i);
+    if (el) el.classList.remove('idle');
+  }
+}
+function setWaveIdle() {
+  for (let i = 1; i <= 9; i++) {
+    const el = document.getElementById('wb' + i);
+    if (el) el.classList.add('idle');
+  }
+}
+
+/* ===== JOIN CLUSTER ===== */
+function joinCluster(id) {
+  const btn = document.getElementById('joinBtn' + id);
+  if (!btn) return;
+  if (joinedClusters[id]) {
+    showToast('ℹ️', 'आप पहले से इस cluster में हैं!');
+    return;
+  }
+  joinedClusters[id] = true;
+  btn.classList.add('joined');
+  btn.innerHTML = '✅ Cluster में जुड़ गए! <span class="member-counter">+1 member</span>';
+  showToast('🎉', 'आप Cluster में जुड़ गए! बचत update हो रही है...');
+}
+
+/* ===== DEAL RECEIPT ===== */
+function loadSampleTranscript() {
+  document.getElementById('transcriptPaste').value =
+`[Group Call - 30 Nov 2024, 11:30 AM]
+Participants: Suresh Yadav, Meena Devi, Jasvir Singh, Ravi Sharma (Transporter)
+
+[00:42] Ravi: Bhai sahab, mera rate hoga 2000 rupay per tempo per trip Jind se Karnal.
+
+[01:15] Suresh: Ravi bhai, hum 4 kisan hain. Total 65 quintal gehu hai. Agle mangalwar tak le jaana hai.
+
+[01:28] Meena: Haan, aur hum sab saath le jaayenge to aapko 3 tempos chahiye honge ek baar mein.
+
+[01:42] Ravi: Theek hai bhai. 4 kisan, 65 quintal - main 10 tempo dunga poore hafte ke liye. Rate 1800 per tempo per trip dunga. Final.
+
+[02:18] Meena: Advance 500 rupay per kisan denge. Baaki delivery ke baad.
+
+[02:55] Suresh: Pickup point - Raj Nagar Chowk, subah 7 baje.
+
+[03:10] Jasvir: Meri taraf se agreement hai. Done deal.`;
+  showToast('📋', 'Sample transcript loaded!');
+}
+
+function extractDeal() {
+  const text = document.getElementById('transcriptPaste').value;
+  if (text.length < 20) {
+    showToast('⚠️', 'पहले transcript paste करें या Sample Load करें');
+    return;
+  }
+  showToast('✨', 'AI extract कर रहा है...');
+  setTimeout(() => {
+    document.getElementById('dealCardSection').style.display = '';
+    document.getElementById('dealCardSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('✅', 'Deal Receipt ready! सभी participants को share करें।');
+  }, 1500);
+}
+
+/* ===== CROP DETAIL ===== */
+function showCropDetail(hi, en) {
+  showToast('📊', en + ' (' + hi + ') की पूरी जानकारी');
+}
+
+/* ===== TOAST ===== */
+function showToast(icon, msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s';
+    setTimeout(() => toast.remove(), 400);
+  }, 2800);
+}
+
+/* ===== PWA INSTALL PROMPT ===== */
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => showToast('📱', 'App install करें — Home Screen पर add करें!'), 3000);
+});
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  // All screens hidden except home initially handled by CSS
+  showScreen('home');
+
+  // Simulate live rate update
+  setTimeout(() => {
+    showToast('📊', '🔴 LIVE: Jind Mandi — Wheat ₹2,275/Q · Just Updated');
+  }, 2500);
+
+  setTimeout(() => {
+    showToast('🤝', '4 किसान Wheat Cluster में join हो गए — देखें!');
+  }, 6000);
+});
+</script>
+</body>
+</html>
